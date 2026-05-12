@@ -1,0 +1,27 @@
+# 构建输出
+Debug/
+
+# 编译中间文件
+*.o
+*.obj
+*.d
+
+# 可执行 / 镜像文件
+*.elf
+*.bin
+*.hex
+*.map
+*.out
+
+# 静态库
+*.a
+*.lib
+
+# J-Link 运行时文件
+*.jlink
+JLinkLog.log
+
+# 操作系统垃圾文件
+Thumbs.db
+.DS_Store
+Desktop.ini
