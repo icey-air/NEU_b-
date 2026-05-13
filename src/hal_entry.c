@@ -1,4 +1,13 @@
 #include "hal_data.h"
+#include "LED/LED.h"
+#include "MOTOR/Motor.h"
+#include "USART/USART.h"
+#include "ENCODER/Encoder.h"
+#include "TIMER/Timer.h"
+#include "PWM/PWM.h"
+#include "I2C/MPU6050.h"
+#include "ADC/Photocube.h"
+
 
 #if (1 == BSP_MULTICORE_PROJECT) && BSP_TZ_SECURE_BUILD
 bsp_ipc_semaphore_handle_t g_core_start_semaphore =
@@ -13,8 +22,44 @@ bsp_ipc_semaphore_handle_t g_core_start_semaphore =
  **********************************************************************************************************************/
 void hal_entry(void)
 {
-    /* TODO: add your own code here */
 
+    /* TODO: add your own code here */
+       uint16_t raw[8];
+       uint8_t binary[8];
+
+
+
+        Timer1_Init();
+        Timer2_Init();
+        Motor_Init();
+        UART_Init();
+        Encoder_Init();
+        MPU6050_Init();
+        Photocube_Init();
+
+        TIMER4_PWM_Set_Duty(2500, GPT_IO_PIN_GTIOCA);
+        TIMER4_PWM_Set_Duty(0,    GPT_IO_PIN_GTIOCB);
+        TIMER3_PWM_Set_Duty(2500, GPT_IO_PIN_GTIOCA);
+        TIMER3_PWM_Set_Duty(0,    GPT_IO_PIN_GTIOCB);
+        //Motor_SetSpeed_Left(50);
+        //Motor_SetSpeed_Right(50);
+    while(1)
+        {
+
+        GRAY_ReadAll(raw);
+        GRAY_ReadAll_Binary(binary);
+        float pos = TrackSensor_GetPosition(binary);
+
+        float current_yaw = MPU6050_GetYaw();  // 读取航向角
+            /* 每 200ms 打印一次，速度由中断自动更新 */
+        UART_Printf("Pos: %.2f\r\n", (double)pos);
+
+        UART_Printf("Yaw: %.2f deg, L:%.2f cm/s  R:%.2f cm/s\r\n",
+                           (double)current_yaw,
+                           (double)Encoder_GetSpeed_Left(),
+                           (double)Encoder_GetSpeed_Right());
+            R_BSP_SoftwareDelay(200, BSP_DELAY_UNITS_MILLISECONDS);
+        }
     /* Wake up 2nd core if this is first core and we are inside a multicore project. */
 #if (0 == _RA_CORE) && (1 == BSP_MULTICORE_PROJECT) && !BSP_TZ_NONSECURE_BUILD
 

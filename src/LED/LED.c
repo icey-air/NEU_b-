@@ -1,3 +1,9 @@
+/*
+ * LED.c
+ *
+ *  Created on: 2026年5月12日
+ *      Author: Shawn
+ */
 #include "hal_data.h"
 void LED_ON(bsp_io_port_pin_t Pin)
 {
@@ -14,3 +20,5 @@ void LED_BLINK(bsp_io_port_pin_t Pin)
     LED_OFF(Pin);
     R_BSP_SoftwareDelay(500,BSP_DELAY_UNITS_MILLISECONDS);
 }
+
+
