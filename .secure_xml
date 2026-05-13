@@ -59,17 +59,25 @@
       <configSetting altId="gpt3.gtiocb.p112" configurationId="gpt3.gtiocb" isUsedByDriver="true" peripheral="GPT3"/>
       <configSetting altId="gpt4.gtioca.p302" configurationId="gpt4.gtioca" isUsedByDriver="true" peripheral="GPT4"/>
       <configSetting altId="gpt4.gtiocb.p301" configurationId="gpt4.gtiocb" isUsedByDriver="true" peripheral="GPT4"/>
+      <configSetting altId="gpt6.gtioca.p601" configurationId="gpt6.gtioca" peripheral="GPT6"/>
+      <configSetting altId="gpt6.gtiocb.p600" configurationId="gpt6.gtiocb" peripheral="GPT6"/>
       <configSetting altId="iic0.scl.p400" configurationId="iic0.scl" isUsedByDriver="true" peripheral="IIC0"/>
       <configSetting altId="iic0.sda.p401" configurationId="iic0.sda" isUsedByDriver="true" peripheral="IIC0"/>
       <configSetting altId="irq0.irq01.p101" configurationId="irq0.irq01" peripheral="ICU0"/>
       <configSetting altId="irq0.irq02.p100" configurationId="irq0.irq02" peripheral="ICU0"/>
       <configSetting altId="irq0.irq06.p000" configurationId="irq0.irq06" isUsedByDriver="true" peripheral="ICU0"/>
       <configSetting altId="irq0.irq07.p001" configurationId="irq0.irq07" isUsedByDriver="true" peripheral="ICU0"/>
+      <configSetting altId="irq0.irq10.p005" configurationId="irq0.irq10" isUsedByDriver="true" peripheral="ICU0"/>
+      <configSetting altId="irq0.irq11.p006" configurationId="irq0.irq11" isUsedByDriver="true" peripheral="ICU0"/>
       <configSetting altId="p000.gpio_irq.gpio_irq_enabled" configurationId="p000.gpio_irq"/>
       <configSetting altId="p000.gpio_mode.gpio_mode_irq" configurationId="p000.gpio_mode"/>
       <configSetting altId="p001.gpio_irq.gpio_irq_enabled" configurationId="p001.gpio_irq"/>
       <configSetting altId="p001.gpio_mode.gpio_mode_irq" configurationId="p001.gpio_mode"/>
       <configSetting altId="p002.gpio_mode.gpio_mode_an" configurationId="p002.gpio_mode"/>
+      <configSetting altId="p005.gpio_irq.gpio_irq_enabled" configurationId="p005.gpio_irq"/>
+      <configSetting altId="p005.gpio_mode.gpio_mode_irq" configurationId="p005.gpio_mode"/>
+      <configSetting altId="p006.gpio_irq.gpio_irq_enabled" configurationId="p006.gpio_irq"/>
+      <configSetting altId="p006.gpio_mode.gpio_mode_irq" configurationId="p006.gpio_mode"/>
       <configSetting altId="p100.gpio_irq.gpio_irq_enabled" configurationId="p100.gpio_irq"/>
       <configSetting altId="p100.gpio_mode.gpio_mode_irq" configurationId="p100.gpio_mode"/>
       <configSetting altId="p101.gpio_irq.gpio_irq_enabled" configurationId="p101.gpio_irq"/>
@@ -92,6 +100,8 @@
       <configSetting altId="p409.gpio_mode.gpio_mode_peripheral" configurationId="p409.gpio_mode"/>
       <configSetting altId="p410.gpio_mode.gpio_mode_peripheral" configurationId="p410.gpio_mode"/>
       <configSetting altId="p411.gpio_mode.gpio_mode_peripheral" configurationId="p411.gpio_mode"/>
+      <configSetting altId="p600.gpio_mode.gpio_mode_peripheral" configurationId="p600.gpio_mode"/>
+      <configSetting altId="p601.gpio_mode.gpio_mode_peripheral" configurationId="p601.gpio_mode"/>
       <configSetting altId="sci0.rxd.p410" configurationId="sci0.rxd" isUsedByDriver="true" peripheral="SCI0"/>
       <configSetting altId="sci0.txd.p411" configurationId="sci0.txd" isUsedByDriver="true" peripheral="SCI0"/>
       <configSetting altId="sci3.rxd.p408" configurationId="sci3.rxd" isUsedByDriver="true" peripheral="SCI3"/>

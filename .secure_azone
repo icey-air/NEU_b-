@@ -6,6 +6,8 @@
             <slot name="P000.CM33" secure="true"/>
             <slot name="P001.CM33" secure="true"/>
             <slot name="P002.CM33" secure="true"/>
+            <slot name="P005.CM33" secure="true"/>
+            <slot name="P006.CM33" secure="true"/>
         </peripheral>
         <peripheral name="PORT1.CM33" group="PORT">
             <slot name="P100.CM33" secure="true"/>
@@ -29,6 +31,10 @@
             <slot name="P409.CM33" secure="true"/>
             <slot name="P410.CM33" secure="true"/>
             <slot name="P411.CM33" secure="true"/>
+        </peripheral>
+        <peripheral name="PORT6.CM33" group="PORT">
+            <slot name="P600.CM33" secure="true"/>
+            <slot name="P601.CM33" secure="true"/>
         </peripheral>
         <peripheral name="GPT4.CM33" group="GPT" security="s"/>
         <peripheral name="GPT3.CM33" group="GPT" security="s"/>

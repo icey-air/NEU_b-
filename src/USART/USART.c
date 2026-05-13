@@ -19,11 +19,6 @@ void UART_Printf(const char *fmt, ...)
 
 
 
-
-
-
-
-
 /* 发送完成标志 */
 static volatile bool tx_complete = false;
 

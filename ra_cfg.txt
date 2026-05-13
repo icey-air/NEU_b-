@@ -117,8 +117,8 @@ FSP Configuration
       P002 98 ADC0_AN002 - - - "Analog mode" - None "ADC0: AN002; ICU0: IRQ08" - IO - - 
       P003 97 - - - - Disabled - - "ADC0: AN003" - None - - 
       P004 96 - - - - Disabled - - "ADC0: AN004; ICU0: IRQ09" - None - - 
-      P005 95 - - - - Disabled - - "ADC0: AN005; ICU0: IRQ10" - None - - 
-      P006 94 - - - - Disabled - - "ADC0: AN006; ICU0: IRQ11" - None - - 
+      P005 95 ICU0_IRQ10 - - IRQ10 "IRQ mode" - None "ADC0: AN005; ICU0: IRQ10" - IO - - 
+      P006 94 ICU0_IRQ11 - - IRQ11 "IRQ mode" - None "ADC0: AN006; ICU0: IRQ11" - IO - - 
       P007 93 - - - - Disabled - - "ADC0: AN007" - None - - 
       P008 92 - - - - Disabled - - "ADC0: AN008; ICU0: IRQ12" - None - - 
       P013 86 - - - - Disabled - - "ADC0: AN011; ANALOG0: VREFL" - None - - 
@@ -182,8 +182,8 @@ FSP Configuration
       P503 79 - - - - Disabled - - "AGT2: AGTOB2; GPT_POEG2: GTETRGC; QSPI0: QIO1; USB_FS0: USB_EXICEN" - None - - 
       P504 80 - - - - Disabled - - "AGT3: AGTOA3; GPT_POEG3: GTETRGD; QSPI0: QIO2; USB_FS0: USB_ID" - None - - 
       P505 81 - - - - Disabled - - "AGT3: AGTOB3; ICU0: IRQ14; QSPI0: QIO3" - None - - 
-      P600 67 - - - - Disabled - - "AGT3: AGTIO3; CAC0: CACREF; CGC0: CLKOUT; GPT6: GTIOC6B; SCI9: SCK9" - None - - 
-      P601 66 - - - - Disabled - - "AGT3: AGTEE3; GPT6: GTIOC6A; SCI9: RXD9; SCI9: SCL9" - None - - 
+      P600 67 GPT6_GTIOC6B - Low - "Peripheral mode" CMOS None "AGT3: AGTIO3; CAC0: CACREF; CGC0: CLKOUT; GPT6: GTIOC6B; SCI9: SCK9" - IO - - 
+      P601 66 GPT6_GTIOC6A - Low - "Peripheral mode" CMOS None "AGT3: AGTEE3; GPT6: GTIOC6A; SCI9: RXD9; SCI9: SCL9" - IO - - 
       P602 65 - - - - Disabled - - "AGT3: AGTO3; GPT7: GTIOC7B; SCI9: SDA9; SCI9: TXD9" - None - - 
       P603 64 - - - - Disabled - - "AGT4: AGTIO4; GPT7: GTIOC7A; SCI9: CTSRTS9" - None - - 
       P608 59 - - - - Disabled - - "GPT4: GTIOC4B" - None - - 

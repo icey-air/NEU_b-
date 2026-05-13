@@ -759,12 +759,16 @@
       <configSetting altId="debug0.tdi.p110" configurationId="debug0.tdi"/>
       <configSetting altId="debug0.tdo.p109" configurationId="debug0.tdo"/>
       <configSetting altId="debug0.tms.p108" configurationId="debug0.tms"/>
+      <configSetting altId="gpt2.mode.gtiocaorgtiocb.free" configurationId="gpt2.mode"/>
       <configSetting altId="gpt3.gtioca.p111" configurationId="gpt3.gtioca"/>
       <configSetting altId="gpt3.gtiocb.p112" configurationId="gpt3.gtiocb"/>
       <configSetting altId="gpt3.mode.gtiocaandgtiocb.free" configurationId="gpt3.mode"/>
       <configSetting altId="gpt4.gtioca.p302" configurationId="gpt4.gtioca"/>
       <configSetting altId="gpt4.gtiocb.p301" configurationId="gpt4.gtiocb"/>
       <configSetting altId="gpt4.mode.gtiocaandgtiocb.free" configurationId="gpt4.mode"/>
+      <configSetting altId="gpt6.gtioca.p601" configurationId="gpt6.gtioca"/>
+      <configSetting altId="gpt6.gtiocb.p600" configurationId="gpt6.gtiocb"/>
+      <configSetting altId="gpt6.mode.gtiocaandgtiocb.free" configurationId="gpt6.mode"/>
       <configSetting altId="iic0.mode.enabled.free" configurationId="iic0.mode"/>
       <configSetting altId="iic0.pairing.free" configurationId="iic0.pairing"/>
       <configSetting altId="iic0.scl.p400" configurationId="iic0.scl"/>
@@ -774,6 +778,8 @@
       <configSetting altId="irq0.irq02.p100" configurationId="irq0.irq02"/>
       <configSetting altId="irq0.irq06.p000" configurationId="irq0.irq06"/>
       <configSetting altId="irq0.irq07.p001" configurationId="irq0.irq07"/>
+      <configSetting altId="irq0.irq10.p005" configurationId="irq0.irq10"/>
+      <configSetting altId="irq0.irq11.p006" configurationId="irq0.irq11"/>
       <configSetting altId="irq0.mode.enabled" configurationId="irq0.mode"/>
       <configSetting altId="p000.irq0.irq06" configurationId="p000"/>
       <configSetting altId="p000.gpio_irq.gpio_irq_enabled" configurationId="p000.gpio_irq"/>
@@ -783,6 +789,12 @@
       <configSetting altId="p001.gpio_mode.gpio_mode_irq" configurationId="p001.gpio_mode"/>
       <configSetting altId="p002.adc0.an02" configurationId="p002"/>
       <configSetting altId="p002.gpio_mode.gpio_mode_an" configurationId="p002.gpio_mode"/>
+      <configSetting altId="p005.irq0.irq10" configurationId="p005"/>
+      <configSetting altId="p005.gpio_irq.gpio_irq_enabled" configurationId="p005.gpio_irq"/>
+      <configSetting altId="p005.gpio_mode.gpio_mode_irq" configurationId="p005.gpio_mode"/>
+      <configSetting altId="p006.irq0.irq11" configurationId="p006"/>
+      <configSetting altId="p006.gpio_irq.gpio_irq_enabled" configurationId="p006.gpio_irq"/>
+      <configSetting altId="p006.gpio_mode.gpio_mode_irq" configurationId="p006.gpio_mode"/>
       <configSetting altId="p100.irq0.irq02" configurationId="p100"/>
       <configSetting altId="p100.gpio_irq.gpio_irq_enabled" configurationId="p100.gpio_irq"/>
       <configSetting altId="p100.gpio_mode.gpio_mode_irq" configurationId="p100.gpio_mode"/>
@@ -821,6 +833,10 @@
       <configSetting altId="p410.gpio_mode.gpio_mode_peripheral" configurationId="p410.gpio_mode"/>
       <configSetting altId="p411.sci0.txd" configurationId="p411"/>
       <configSetting altId="p411.gpio_mode.gpio_mode_peripheral" configurationId="p411.gpio_mode"/>
+      <configSetting altId="p600.gpt6.gtiocb" configurationId="p600"/>
+      <configSetting altId="p600.gpio_mode.gpio_mode_peripheral" configurationId="p600.gpio_mode"/>
+      <configSetting altId="p601.gpt6.gtioca" configurationId="p601"/>
+      <configSetting altId="p601.gpio_mode.gpio_mode_peripheral" configurationId="p601.gpio_mode"/>
       <configSetting altId="sci0.mode.asynchronous.free" configurationId="sci0.mode"/>
       <configSetting altId="sci0.rxd.p410" configurationId="sci0.rxd"/>
       <configSetting altId="sci0.txd.p411" configurationId="sci0.txd"/>
