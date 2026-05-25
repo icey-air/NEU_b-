@@ -4,15 +4,44 @@
 #include <stdint.h>
 #include "bsp_api.h"
 #include "common_data.h"
-#include "r_adc.h"
-#include "r_adc_api.h"
-#include "r_iic_master.h"
-#include "r_i2c_master_api.h"
 #include "r_gpt.h"
 #include "r_timer_api.h"
+#include "r_sci_i2c.h"
+#include "r_i2c_master_api.h"
+#include "r_adc.h"
+#include "r_adc_api.h"
 #include "r_sci_uart.h"
 #include "r_uart_api.h"
 FSP_HEADER
+/** Timer on GPT Instance. */
+extern const timer_instance_t g_timer4;
+
+/** Access the GPT instance using these structures when calling API functions directly (::p_api is not used). */
+extern gpt_instance_ctrl_t g_timer4_ctrl;
+extern const timer_cfg_t g_timer4_cfg;
+
+#ifndef NULL
+void NULL(timer_callback_args_t *p_args);
+#endif
+/** Timer on GPT Instance. */
+extern const timer_instance_t g_timer3;
+
+/** Access the GPT instance using these structures when calling API functions directly (::p_api is not used). */
+extern gpt_instance_ctrl_t g_timer3_ctrl;
+extern const timer_cfg_t g_timer3_cfg;
+
+#ifndef NULL
+void NULL(timer_callback_args_t *p_args);
+#endif
+extern const i2c_master_cfg_t g_i2c0_cfg;
+/* I2C on SCI Instance. */
+extern const i2c_master_instance_t g_i2c0;
+#ifndef I2C_MPU6050_callback
+void I2C_MPU6050_callback(i2c_master_callback_args_t *p_args);
+#endif
+
+extern const sci_i2c_extended_cfg_t g_i2c0_cfg_extend;
+extern sci_i2c_instance_ctrl_t g_i2c0_ctrl;
 /** ADC on ADC Instance. */
 extern const adc_instance_t g_adc0;
 
@@ -26,17 +55,7 @@ void ADC_callback(adc_callback_args_t *p_args);
 #endif
 
 #ifndef NULL
-#define ADC_DMAC_CHANNELS_PER_BLOCK_NULL  0
-#endif
-/* I2C Master on IIC Instance. */
-extern const i2c_master_instance_t g_i2c0;
-
-/** Access the I2C Master instance using these structures when calling API functions directly (::p_api is not used). */
-extern iic_master_instance_ctrl_t g_i2c0_ctrl;
-extern const i2c_master_cfg_t g_i2c0_cfg;
-
-#ifndef I2C_mpu6050_callback
-void I2C_mpu6050_callback(i2c_master_callback_args_t *p_args);
+#define ADC_DMAC_CHANNELS_PER_BLOCK_NULL  1
 #endif
 /** Timer on GPT Instance. */
 extern const timer_instance_t g_timer2;
@@ -49,16 +68,6 @@ extern const timer_cfg_t g_timer2_cfg;
 void YAW_callback(timer_callback_args_t *p_args);
 #endif
 /** Timer on GPT Instance. */
-extern const timer_instance_t g_timer0;
-
-/** Access the GPT instance using these structures when calling API functions directly (::p_api is not used). */
-extern gpt_instance_ctrl_t g_timer0_ctrl;
-extern const timer_cfg_t g_timer0_cfg;
-
-#ifndef Encoder_callback
-void Encoder_callback(timer_callback_args_t *p_args);
-#endif
-/** Timer on GPT Instance. */
 extern const timer_instance_t g_timer1;
 
 /** Access the GPT instance using these structures when calling API functions directly (::p_api is not used). */
@@ -69,46 +78,15 @@ extern const timer_cfg_t g_timer1_cfg;
 void PID_callback(timer_callback_args_t *p_args);
 #endif
 /** UART on SCI Instance. */
-extern const uart_instance_t g_uart3;
+extern const uart_instance_t g_uart0;
 
 /** Access the UART instance using these structures when calling API functions directly (::p_api is not used). */
-extern sci_uart_instance_ctrl_t g_uart3_ctrl;
-extern const uart_cfg_t g_uart3_cfg;
-extern const sci_uart_extended_cfg_t g_uart3_cfg_extend;
+extern sci_uart_instance_ctrl_t g_uart0_ctrl;
+extern const uart_cfg_t g_uart0_cfg;
+extern const sci_uart_extended_cfg_t g_uart0_cfg_extend;
 
-#ifndef uart3_callback
-void uart3_callback(uart_callback_args_t *p_args);
-#endif
-/** UART on SCI Instance. */
-extern const uart_instance_t g_uart_bt;
-
-/** Access the UART instance using these structures when calling API functions directly (::p_api is not used). */
-extern sci_uart_instance_ctrl_t g_uart_bt_ctrl;
-extern const uart_cfg_t g_uart_bt_cfg;
-extern const sci_uart_extended_cfg_t g_uart_bt_cfg_extend;
-
-#ifndef bluetooth_callback
-void bluetooth_callback(uart_callback_args_t *p_args);
-#endif
-/** Timer on GPT Instance. */
-extern const timer_instance_t g_timer3;
-
-/** Access the GPT instance using these structures when calling API functions directly (::p_api is not used). */
-extern gpt_instance_ctrl_t g_timer3_ctrl;
-extern const timer_cfg_t g_timer3_cfg;
-
-#ifndef NULL
-void NULL(timer_callback_args_t *p_args);
-#endif
-/** Timer on GPT Instance. */
-extern const timer_instance_t g_timer4;
-
-/** Access the GPT instance using these structures when calling API functions directly (::p_api is not used). */
-extern gpt_instance_ctrl_t g_timer4_ctrl;
-extern const timer_cfg_t g_timer4_cfg;
-
-#ifndef NULL
-void NULL(timer_callback_args_t *p_args);
+#ifndef uart0_callback
+void uart0_callback(uart_callback_args_t *p_args);
 #endif
 void hal_entry(void);
 void g_hal_init(void);

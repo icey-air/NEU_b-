@@ -32,21 +32,7 @@ void Timer2_Init(void)
 
 
 
-void PID_callback(timer_callback_args_t *p_args)
-{
-    if (TIMER_EVENT_CYCLE_END == p_args->event)
-    {
-        static uint16_t tick = 0;
-        tick++;
-        if (tick >= 10)   // 每 10ms
-        {
-            tick = 0;
-            LED_ON(BSP_IO_PORT_01_PIN_04);
-            Encoder_UpdateSpeed();   // 更新左右轮实际速度
-            // 这里放左电机 PID 计算
-        }
-    }
-}
+
 
 /* ===== GPT2 1ms 中断回调 ===== */
 

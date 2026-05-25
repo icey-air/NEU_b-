@@ -4,122 +4,148 @@
  *  Created on: 2026年5月13日
  *      Author: Shawn
  */
-#include <stdbool.h>
-#include "hal_data.h"
+#include <stdint.h>
 #include "TIMER/Timer.h"
+#include "hal_data.h"
+#include "MPU6050.h"
+#include <stdbool.h>
+#include <math.h>
+#include "LED/LED.h"
+#include "stdlib.h"
+#include "USART/USART.h"
 
-#define MPU6050_ADDR      0x68    // 7位地址
-#define GYRO_XOUT_H        1
-#define GYRO_YOUT_H        2
-#define GYRO_ZOUT_H       0x47
-#define ACCEL_XOUT_H      0x3B
-/* 陀螺仪灵敏度：±2000°/s → 16.4 LSB/(°/s) */
-#define GYRO_SCALE        16.4f
+#define GYRO_SENSITIVITY_250    131.0f
+#define CALIBRATION_SAMPLES     2000
 
-/* 互补滤波系数：0.98 依赖陀螺仪，0.02 依赖加速度计 */
-#define ALPHA             0.98f
+/* MPU6050寄存器 */
+#define MPU6050_PWR_MGMT_1      0x6B
+#define MPU6050_GYRO_CONFIG     0x1B
+#define MPU6050_GYRO_ZOUT_H     0x47
 
-static float yaw = 0.0f;          // 航向角（度）
-static uint32_t last_time = 0;    // 上次积分时间
+/* I2C通信标志 */
+static volatile bool g_i2c_done = false;
+
+/* 陀螺仪数据 */
+float gyro_offset_z = 0.0f;
+float yaw_angle = 0.0f;
+
+
+
+
+/* I2C回调函数 */
+void I2C_MPU6050_callback(i2c_master_callback_args_t *p_args)
+{
+    if (p_args->event == I2C_MASTER_EVENT_TX_COMPLETE ||
+        p_args->event == I2C_MASTER_EVENT_RX_COMPLETE)
+    {
+
+        g_i2c_done = true;
+
+    }
+}
+
+void MPU6050_Read(uint8_t reg, uint8_t len, uint8_t *data)
+{
+    R_SCI_I2C_Write(&g_i2c0_ctrl, &reg, 1, true);
+    R_BSP_SoftwareDelay(2, BSP_DELAY_UNITS_MILLISECONDS);   // 等待写完成
+    R_SCI_I2C_Read(&g_i2c0_ctrl, data, len, false);
+    R_BSP_SoftwareDelay(2, BSP_DELAY_UNITS_MILLISECONDS);   // 等待读完成
+}
+
+void MPU6050_Write(uint8_t reg, uint8_t data)
+{
+    uint8_t buf[2] = {reg, data};
+    R_SCI_I2C_Write(&g_i2c0_ctrl, buf, 2, false);
+    R_BSP_SoftwareDelay(2, BSP_DELAY_UNITS_MILLISECONDS);
+}
 
 
 void MPU6050_Init(void)
 {
     fsp_err_t err;
+    err = R_SCI_I2C_Open(&g_i2c0_ctrl, &g_i2c0_cfg);
+    if (err == FSP_SUCCESS)
+    {
+        LED_ON(BSP_IO_PORT_01_PIN_10);
+    }
 
-    /* 打开 I2C */
+    // 验证通信
+    uint8_t who;
+    MPU6050_Read(0x75, 1, &who);
+    UART_Printf("WHO_AM_I: 0x%02X (should be 0x68)\r\n", who);
+    if (who != 0x68 && who != 0x69)
+    {
+        UART_Printf("MPU6050 not found! Check wiring/address.\r\n");
+        while(1);
+    }
 
-
-    err = R_IIC_MASTER_Open(&g_i2c0_ctrl, &g_i2c0_cfg);
-    if (FSP_SUCCESS != err) { __BKPT(); }
-
-    /* 唤醒 MPU6050（退出睡眠） */
-    uint8_t tx[2] = {0x6B, 0x00};
-    err = R_IIC_MASTER_Write(&g_i2c0_ctrl, tx, 2, false);
-    if (FSP_SUCCESS != err) { __BKPT(); }
-    R_BSP_SoftwareDelay(10, BSP_DELAY_UNITS_MILLISECONDS);
-
-    /* 设置陀螺仪量程 ±2000°/s */
-    tx[0] = 0x1B; tx[1] = 0x18;
-    err = R_IIC_MASTER_Write(&g_i2c0_ctrl, tx, 2, false);
-    if (FSP_SUCCESS != err) { __BKPT(); }
-    R_BSP_SoftwareDelay(1, BSP_DELAY_UNITS_MILLISECONDS);
-
-    last_time = 0;
+    // 唤醒并设置量程
+    MPU6050_Write(MPU6050_PWR_MGMT_1, 0x00);
+    R_BSP_SoftwareDelay(100, BSP_DELAY_UNITS_MILLISECONDS);
+    MPU6050_Write(MPU6050_GYRO_CONFIG, 0x00);   // ±250°/s
+    R_BSP_SoftwareDelay(50, BSP_DELAY_UNITS_MILLISECONDS);
 }
 
-
-void MPU6050_Read_GyroZ(int16_t *gz)
+void MPU6050_Calibrate(void)
 {
-    uint8_t reg = GYRO_ZOUT_H;
     uint8_t buf[2];
+    int16_t GYROZ_raw;
+    int32_t sum_z = 0;
 
-    R_IIC_MASTER_Write(&g_i2c0_ctrl, &reg, 1, true);
-    R_BSP_SoftwareDelay(1, BSP_DELAY_UNITS_MICROSECONDS);
-    R_IIC_MASTER_Read(&g_i2c0_ctrl, buf, 2, false);
+    // 丢弃前 50 次，等待传感器稳定
+    for (int i = 0; i < 50; i++)
+    {
+        MPU6050_Read(MPU6050_GYRO_ZOUT_H, 2, buf);
+        R_BSP_SoftwareDelay(1, BSP_DELAY_UNITS_MILLISECONDS);
+    }
 
-    *gz = (int16_t)((buf[0] << 8) | buf[1]);
+    // 采样 1000 次
+    for (int i = 0; i < 1000; i++)
+    {
+        MPU6050_Read(MPU6050_GYRO_ZOUT_H, 2, buf);
+        GYROZ_raw = (int16_t)((buf[0] << 8) | buf[1]);
+        sum_z += GYROZ_raw;
+        R_BSP_SoftwareDelay(1, BSP_DELAY_UNITS_MILLISECONDS);
+    }
+
+    gyro_offset_z = (float)sum_z / 1000.0f;
+    yaw_angle = 0.0f;
 }
 
-
-void MPU6050_Read_AccelXY(int16_t *ax_raw, int16_t *ay_raw)
+#define INTERGRAL_TERM  0.2f
+void MPU6050_Update(void)
 {
-    uint8_t reg = ACCEL_XOUT_H;   // 0x3B，加速度计起始地址
-    uint8_t buf[4];               // X高、X低、Y高、Y低
+    uint8_t buf[2];
+    int16_t GYROZ_raw;
+    float GYROZ_du_per_s;
 
-    /* 先发寄存器地址，restart=true */
-    R_IIC_MASTER_Write(&g_i2c0_ctrl, &reg, 1, true);
-    R_BSP_SoftwareDelay(1, BSP_DELAY_UNITS_MICROSECONDS);
+    MPU6050_Read(MPU6050_GYRO_ZOUT_H, 2, buf);
+    GYROZ_raw = (int16_t)((buf[0] << 8) | buf[1]);
 
-    /* 再读 4 个字节 */
-    R_IIC_MASTER_Read(&g_i2c0_ctrl, buf, 4, false);
+    GYROZ_du_per_s = (GYROZ_raw - gyro_offset_z) / GYRO_SENSITIVITY_250;
 
-    *ax_raw = (int16_t)((buf[0] << 8) | buf[1]);
-    *ay_raw = (int16_t)((buf[2] << 8) | buf[3]);
+    /* 死区滤波：静止时角速度在 ±0.3°/s 以内视为 0 */
+    if (GYROZ_du_per_s > -2 && GYROZ_du_per_s < 2)
+    {
+        GYROZ_du_per_s = 0.0f;
+    }
+
+    /* 积分累加（主循环周期 200ms） */
+    yaw_angle += GYROZ_du_per_s * 0.2f;
+
+    /* 归一化到 ±180° */
+    while (yaw_angle > 180.0f)  yaw_angle -= 360.0f;
+    while (yaw_angle < -180.0f) yaw_angle += 360.0f;
 }
 
-/**
- * 获取融合后的航向角（直接输出，在 1ms 中断里定期调用）
- * 用法：在你的 10ms 定时中断里调用 MPU6050_Get_Yaw(&yaw_deg)
- */
-//TIMER2的中断
+
+float MPU6050_GetYaw(void)
+{
+    return yaw_angle;
+}
 
 void YAW_callback(timer_callback_args_t *p_args)
 {
-    if (TIMER_EVENT_CYCLE_END == p_args->event)
-    {
-        // 状态机、MPU6050 读数等
-        static uint16_t tick = 0;
+    (void)p_args;
 
-
-        int16_t gz_raw, ax_raw, ay_raw;
-        float gz_rate, accel_angle;
-
-            MPU6050_Read_GyroZ(&gz_raw);
-            MPU6050_Read_AccelXY(&ax_raw, &ay_raw);
-            gz_rate = gz_raw / GYRO_SCALE;   // 角速度 °/s
-            accel_angle = atan2f((float)ay_raw, (float)ax_raw) * 180.0f / 3.14159f;
-
-                tick++;
-                if (tick >= 10)   // 每 10ms
-                {
-                    tick = 0;
-                    /* 互补滤波 */
-                    yaw= 0.98f * (yaw + gz_rate * 0.01f) + 0.02f * accel_angle;
-
-
-                }
-
-    }
-}
-float MPU6050_GetYaw(void)
-{
-    return yaw;
-}
-//航向PID?
-void I2C_mpu6050_callback(i2c_master_callback_args_t *p_args)
-{
-
-
-    (void)p_args;  // 暂不使用
 }

@@ -56,7 +56,7 @@ static uint8_t rx_fifo_get(void)
 }
 
 /* UART3 中断回调 */
-void uart3_callback(uart_callback_args_t *p_args)
+void uart0_callback(uart_callback_args_t *p_args)
 {
     switch (p_args->event)
     {
@@ -68,7 +68,7 @@ void uart3_callback(uart_callback_args_t *p_args)
             rx_fifo_put((uint8_t)p_args->data);
             {
                 volatile static uint8_t next_ch;
-                R_SCI_UART_Read(&g_uart3_ctrl, (uint8_t *)&next_ch, 1);
+                R_SCI_UART_Read(&g_uart0_ctrl, (uint8_t *)&next_ch, 1);
             }
             break;
 
@@ -82,12 +82,12 @@ void UART_Init(void)
 {
     fsp_err_t err;
 
-    err = R_SCI_UART_Open(&g_uart3_ctrl, &g_uart3_cfg);
+    err = R_SCI_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
     if (FSP_SUCCESS != err) { while (1); }
 
     {
         volatile static uint8_t first_ch;
-        err = R_SCI_UART_Read(&g_uart3_ctrl, (uint8_t *)&first_ch, 1);
+        err = R_SCI_UART_Read(&g_uart0_ctrl, (uint8_t *)&first_ch, 1);
         if (FSP_SUCCESS != err) { while (1); }
     }
 }
@@ -98,7 +98,7 @@ bool UART_Send(uint8_t *data, uint16_t len)
     fsp_err_t err;
 
     tx_complete = false;
-    err = R_SCI_UART_Write(&g_uart3_ctrl, data, len);
+    err = R_SCI_UART_Write(&g_uart0_ctrl, data, len);
     if (FSP_SUCCESS != err) return false;
 
     while (tx_complete == false);

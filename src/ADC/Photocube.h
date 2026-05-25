@@ -15,6 +15,7 @@ void GRAY_ReadAll(uint16_t *buffer);
 void GRAY_ReadAll_Binary(uint8_t *binary_out);
 uint8_t GRAY_IsLineDetected(uint8_t *binary_data);
 float TrackSensor_GetPosition(uint8_t sensor_state[8]);
-
-
+void GRAY_ReadAll_Decimal(float *decimal_out);
+float TrackSensor_GetPosition_1(float sensor_state[8]);
+uint16_t TASK3_Check_Line(uint8_t binary_data[8]);
 #endif /* ADC_PHOTOCUBE_H_ */

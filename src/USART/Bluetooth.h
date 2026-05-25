@@ -11,7 +11,7 @@
 #include "hal_data.h"
 #include <stdint.h>
 #include <stdbool.h>
-
+void Bluetooth_Printf(const char *fmt, ...);
 void Bluetooth_Init(void);
 bool Bluetooth_Send(uint8_t *data, uint16_t len);
 bool Bluetooth_SendString(char *str);

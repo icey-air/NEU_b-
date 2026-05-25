@@ -10,9 +10,10 @@
             <slot name="P006.CM33" secure="true"/>
         </peripheral>
         <peripheral name="PORT1.CM33" group="PORT">
-            <slot name="P100.CM33" secure="true"/>
-            <slot name="P101.CM33" secure="true"/>
+            <slot name="P102.CM33" secure="true"/>
+            <slot name="P103.CM33" secure="true"/>
             <slot name="P104.CM33" secure="true"/>
+            <slot name="P105.CM33" secure="true"/>
             <slot name="P108.CM33" secure="true"/>
             <slot name="P109.CM33" secure="true"/>
             <slot name="P110.CM33" secure="true"/>
@@ -25,8 +26,6 @@
             <slot name="P302.CM33" secure="true"/>
         </peripheral>
         <peripheral name="PORT4.CM33" group="PORT">
-            <slot name="P400.CM33" secure="true"/>
-            <slot name="P401.CM33" secure="true"/>
             <slot name="P408.CM33" secure="true"/>
             <slot name="P409.CM33" secure="true"/>
             <slot name="P410.CM33" secure="true"/>
@@ -34,10 +33,8 @@
         </peripheral>
         <peripheral name="PORT6.CM33" group="PORT">
             <slot name="P600.CM33" secure="true"/>
-            <slot name="P601.CM33" secure="true"/>
         </peripheral>
-        <peripheral name="GPT4.CM33" group="GPT" security="s"/>
-        <peripheral name="GPT3.CM33" group="GPT" security="s"/>
+        <peripheral name="GPT2.CM33" group="GPT" security="s"/>
         <peripheral name="ICU_EXT_IRQ.CM33">
             <slot name="ICU_EXT_IRQ6.CM33" secure="true"/>
             <slot name="ICU_EXT_IRQ7.CM33" secure="true"/>
@@ -45,12 +42,10 @@
             <slot name="ICU_EXT_IRQ11.CM33" secure="true"/>
         </peripheral>
         <peripheral name="SCI0.CM33" group="SCI" security="s"/>
-        <peripheral name="SCI3.CM33" group="SCI" security="s"/>
         <peripheral name="GPT1.CM33" group="GPT" security="s"/>
-        <peripheral name="GPT0.CM33" group="GPT" security="s"/>
-        <peripheral name="GPT2.CM33" group="GPT" security="s"/>
-        <peripheral name="IIC0.CM33" group="IIC" security="s"/>
         <peripheral name="ADC0.CM33" group="ADC" security="s"/>
+        <peripheral name="SCI3.CM33" group="SCI" security="s"/>
+        <peripheral name="GPT6.CM33" group="GPT" security="s"/>
         <peripheral name="ICU.CM33">
             <slot name="IRQ0.CM33" secure="true"/>
             <slot name="IRQ1.CM33" secure="true"/>
@@ -65,13 +60,6 @@
             <slot name="IRQ10.CM33" secure="true"/>
             <slot name="IRQ11.CM33" secure="true"/>
             <slot name="IRQ12.CM33" secure="true"/>
-            <slot name="IRQ13.CM33" secure="true"/>
-            <slot name="IRQ14.CM33" secure="true"/>
-            <slot name="IRQ15.CM33" secure="true"/>
-            <slot name="IRQ16.CM33" secure="true"/>
-            <slot name="IRQ17.CM33" secure="true"/>
-            <slot name="IRQ18.CM33" secure="true"/>
-            <slot name="IRQ19.CM33" secure="true"/>
         </peripheral>
     </partition>
 </azone>

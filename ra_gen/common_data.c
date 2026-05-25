@@ -17,7 +17,7 @@ const external_irq_cfg_t g_encoder_left_b_cfg =
   .p_context = (void*) &NULL,
 #endif
   .p_extend = (void*) &g_encoder_left_b_ext_cfg,
-  .ipl = (12),
+  .ipl = (0),
 #if defined(VECTOR_NUMBER_ICU_IRQ11)
     .irq                 = VECTOR_NUMBER_ICU_IRQ11,
 #else
@@ -44,7 +44,7 @@ const external_irq_cfg_t g_encoder_left_a_cfg =
   .p_context = (void*) &NULL,
 #endif
   .p_extend = (void*) &g_encoder_left_a_ext_cfg,
-  .ipl = (12),
+  .ipl = (0),
 #if defined(VECTOR_NUMBER_ICU_IRQ10)
     .irq                 = VECTOR_NUMBER_ICU_IRQ10,
 #else
@@ -71,7 +71,7 @@ const external_irq_cfg_t g_encoder_right_b_cfg =
   .p_context = (void*) &NULL,
 #endif
   .p_extend = (void*) &g_encoder_right_b_ext_cfg,
-  .ipl = (12),
+  .ipl = (0),
 #if defined(VECTOR_NUMBER_ICU_IRQ7)
     .irq                 = VECTOR_NUMBER_ICU_IRQ7,
 #else
@@ -98,7 +98,7 @@ const external_irq_cfg_t g_encoder_right_a_cfg =
   .p_context = (void*) &NULL,
 #endif
   .p_extend = (void*) &g_encoder_right_a_ext_cfg,
-  .ipl = (12),
+  .ipl = (0),
 #if defined(VECTOR_NUMBER_ICU_IRQ6)
     .irq                 = VECTOR_NUMBER_ICU_IRQ6,
 #else

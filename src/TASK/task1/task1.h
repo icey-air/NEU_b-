@@ -8,6 +8,7 @@
 #ifndef TASK_TASK1_TASK1_H_
 #define TASK_TASK1_TASK1_H_
 
-
+void TASK1_Init(void);
+void TASK1_Start(void);
 
 #endif /* TASK_TASK1_TASK1_H_ */

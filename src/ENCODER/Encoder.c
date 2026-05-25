@@ -45,8 +45,8 @@ void Encoder_UpdateSpeed(void)
     last_right = cur_right;
 
     /* 10ms 内走的距离 (mm) → 速度 (mm/s) → 速度 (cm/s) */
-    actual_speed_left  = (delta_left  * DISTANCE_PER_PULSE * 100.0f) / 0.01f;  // cm/s
-    actual_speed_right = (delta_right * DISTANCE_PER_PULSE * 100.0f) / 0.01f;
+    actual_speed_left  = delta_left  * DISTANCE_PER_PULSE * 10.0f;  // cm/s
+    actual_speed_right = delta_right * DISTANCE_PER_PULSE * 10.0f;  // cm/s
 }
 
 
@@ -54,7 +54,7 @@ void encoder_left_callback(external_irq_callback_args_t *p_args)
 {
     bsp_io_level_t level_b, level_a;
 
-    if (p_args->channel == 1)  // IRQ1 = 左 A 相
+    if (p_args->channel == 10)  // IRQ10 = 左 A 相
     {
         R_IOPORT_PinRead(&g_ioport_ctrl, LEFT_ENCODER_B_PIN, &level_b);
         if (level_b == BSP_IO_LEVEL_HIGH)
@@ -62,7 +62,7 @@ void encoder_left_callback(external_irq_callback_args_t *p_args)
         else
             left_pulse--;
     }
-    else if (p_args->channel == 2)  // IRQ2 = 左 B 相
+    else if (p_args->channel == 11)  // IRQ11 = 左 B 相
     {
         R_IOPORT_PinRead(&g_ioport_ctrl, LEFT_ENCODER_A_PIN, &level_a);
         if (level_a == BSP_IO_LEVEL_LOW)

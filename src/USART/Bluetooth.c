@@ -1,7 +1,10 @@
-#include "Bluetooth.h"
-#include <string.h>
-#include <stdbool.h>
 
+#include "hal_data.h"
+#include <string.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
 static volatile bool tx_done = false;
 
 #define BT_RX_BUF_SIZE 128
@@ -12,6 +15,32 @@ static volatile uint16_t rx_tail = 0;
 /* FIFO */
 static inline bool rx_fifo_empty(void) { return (rx_head == rx_tail); }
 static inline bool rx_fifo_full(void)  { return ((rx_head + 1) % BT_RX_BUF_SIZE) == rx_tail; }
+
+bool Bluetooth_Send(uint8_t *data, uint16_t len)
+{
+    tx_done = false;
+    if (FSP_SUCCESS != R_SCI_UART_Write(&g_uart0_ctrl, data, len))
+        return false;
+    while (!tx_done);
+    return true;
+}
+
+bool Bluetooth_SendString(char *str)
+{
+    return Bluetooth_Send((uint8_t *)str, strlen(str));
+}
+
+
+void Bluetooth_Printf(const char *fmt, ...)
+{
+    char buf[128];
+    va_list args;
+    va_start(args, fmt);
+    vsnprintf(buf, sizeof(buf), fmt, args);
+    va_end(args);
+    Bluetooth_SendString(buf);
+}
+
 
 static void rx_fifo_put(uint8_t ch)
 {
@@ -39,7 +68,7 @@ void bluetooth_callback(uart_callback_args_t *p_args)
             rx_fifo_put((uint8_t)p_args->data);
             {
                 volatile static uint8_t next;
-                R_SCI_UART_Read(&g_uart_bt_ctrl, (uint8_t *)&next, 1);
+                R_SCI_UART_Read(&g_uart0_ctrl, (uint8_t *)&next, 1);
             }
             break;
         default: break;
@@ -51,29 +80,17 @@ void Bluetooth_Init(void)
 {
     fsp_err_t err;
 
-    err = R_SCI_UART_Open(&g_uart_bt_ctrl, &g_uart_bt_cfg);
+    err = R_SCI_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
     if (FSP_SUCCESS != err) { while(1); }
 
     volatile static uint8_t first;
-    err = R_SCI_UART_Read(&g_uart_bt_ctrl, (uint8_t *)&first, 1);
+    err = R_SCI_UART_Read(&g_uart0_ctrl, (uint8_t *)&first, 1);
     if (FSP_SUCCESS != err) { while(1); }
 }
 
 /* 发送字节 */
-bool Bluetooth_Send(uint8_t *data, uint16_t len)
-{
-    tx_done = false;
-    if (FSP_SUCCESS != R_SCI_UART_Write(&g_uart_bt_ctrl, data, len))
-        return false;
-    while (!tx_done);
-    return true;
-}
 
 /* 发送字符串 */
-bool Bluetooth_SendString(char *str)
-{
-    return Bluetooth_Send((uint8_t *)str, strlen(str));
-}
 
 /* 接收一个字节 */
 uint8_t Bluetooth_ReceiveByte(uint32_t timeout_ms)
